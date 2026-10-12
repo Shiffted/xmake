@@ -58,6 +58,24 @@ function nf_symbol(self, level)
     return _super.nf_symbol(self, level)
 end
 
+-- make the c precompiled header flag
+function nf_pcheader(self, pcheaderfile, opt)
+    if self:kind() == "cc" then
+        local target = opt.target
+        local pcoutputfile = target:pcoutputfile("c")
+        return {"-include", pcheaderfile, "-include-pch", pcoutputfile}
+    end
+end
+
+-- make the c++ precompiled header flag
+function nf_pcxxheader(self, pcheaderfile, opt)
+    if self:kind() == "cxx" then
+        local target = opt.target
+        local pcoutputfile = target:pcoutputfile("cxx")
+        return {"-include", pcheaderfile, "-include-pch", pcoutputfile}
+    end
+end
+
 -- make the link arguments list
 function linkargv(self, objectfiles, targetkind, targetfile, flags, opt)
 
